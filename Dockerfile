@@ -1,24 +1,19 @@
-# Use the official OpenJDK 17 image as the base image
-FROM openjdk:17-jdk-alpine
+#creating base image
+FROM eclipse-temurin:17-jdk-alpine
 
-# Set metadata
-LABEL maintainer="trainwithshubham@gmail.com"
-LABEL version="1.0"
-LABEL description="A Java Quotes application"
-
-# Set the working directory inside the container
+#Working dir
 WORKDIR /app
 
-# Copy the source code into the container
+#copy the code
 COPY src/Main.java /app/Main.java
 
-COPY quotes.txt quotes.txt
+COPY quotes.txt /app/quotes.txt
 
-# Compile the Java code
+#run to build
 RUN javac Main.java
 
-# Expose port 8000 for the HTTP server
+#Expose port
 EXPOSE 8000
 
-# Run the Java application when the container starts
-CMD ["java", "Main"]
+#serve the application
+CMD ["java","Main"]
